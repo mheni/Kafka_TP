@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "Commande",
+  "namespace": "fr.formation.boutique",
+  "doc": "Version 2 : ajout de la devise, AVEC valeur par défaut (évolution compatible)",
+  "fields": [
+    {"name": "id",      "type": "int",    "doc": "Numéro de la commande"},
+    {"name": "client",  "type": "string", "doc": "Nom du client"},
+    {"name": "produit", "type": "string", "doc": "Produit acheté"},
+    {"name": "montant", "type": "double", "doc": "Montant"},
+    {"name": "devise",  "type": "string", "default": "EUR", "doc": "Devise du montant"}
+  ]
+}

@@ -1,0 +1,12 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# -----------------------------------------------------------------------------
+# Connexion au cluster sécurisé en tant que __UTILISATEUR__ (atelier 10)
+# Généré par 02_preparer_cluster_securise.sh. Contient un mot de passe : chmod 600.
+# -----------------------------------------------------------------------------
+security.protocol=SASL_SSL
+sasl.mechanism=SCRAM-SHA-512
+sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required \
+  username="__UTILISATEUR__" password="__MDP__";
+ssl.truststore.type=PKCS12
+ssl.truststore.location=__CERTS__/truststore.p12
+ssl.truststore.password=__MDP_MAGASINS__

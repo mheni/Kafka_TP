@@ -1,0 +1,25 @@
+{
+  "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+  "tasks.max": "1",
+
+  "database.hostname": "localhost",
+  "database.port": "5432",
+  "database.user": "debezium",
+  "database.password": "dbz_mdp",
+  "database.dbname": "boutique",
+
+  "topic.prefix": "boutique",
+  "table.include.list": "public.commandes",
+
+  "plugin.name": "pgoutput",
+  "slot.name": "debezium_boutique",
+  "publication.name": "dbz_publication",
+  "publication.autocreate.mode": "disabled",
+
+  "snapshot.mode": "initial",
+  "decimal.handling.mode": "string",
+
+  "transforms": "simplifier",
+  "transforms.simplifier.type": "io.debezium.transforms.ExtractNewRecordState",
+  "transforms.simplifier.add.fields": "op,source.ts_ms"
+}

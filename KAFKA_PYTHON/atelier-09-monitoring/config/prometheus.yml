@@ -1,0 +1,31 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# -----------------------------------------------------------------------------
+# Configuration de Prometheus (atelier 9)
+# -----------------------------------------------------------------------------
+global:
+  scrape_interval: 10s       # interroger chaque cible toutes les 10 secondes
+  evaluation_interval: 10s   # évaluer les règles d'alerte toutes les 10 secondes
+
+rule_files:
+  - alertes.yml
+
+scrape_configs:
+  # Prometheus se surveille lui-même
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Les 3 nœuds Kafka, via l'exporteur JMX (un port par nœud)
+  - job_name: kafka
+    static_configs:
+      - targets: ["localhost:7071"]
+        labels: {noeud: "1"}
+      - targets: ["localhost:7072"]
+        labels: {noeud: "2"}
+      - targets: ["localhost:7073"]
+        labels: {noeud: "3"}
+
+  # Le retard (lag) des groupes de consumers : programme de la partie B
+  - job_name: lag
+    static_configs:
+      - targets: ["localhost:9308"]

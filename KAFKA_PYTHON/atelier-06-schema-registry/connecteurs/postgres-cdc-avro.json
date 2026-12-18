@@ -1,0 +1,27 @@
+{
+  "name": "postgres-cdc-avro",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+
+    "database.hostname": "localhost",
+    "database.port": "5432",
+    "database.user": "debezium",
+    "database.password": "dbz_mdp",
+    "database.dbname": "boutique",
+
+    "topic.prefix": "boutiqueavro",
+    "table.include.list": "public.commandes",
+
+    "plugin.name": "pgoutput",
+    "slot.name": "debezium_boutique_avro",
+    "publication.name": "dbz_publication",
+    "publication.autocreate.mode": "disabled",
+    "decimal.handling.mode": "string",
+
+    "key.converter": "io.confluent.connect.avro.AvroConverter",
+    "key.converter.schema.registry.url": "http://localhost:8081",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://localhost:8081"
+  }
+}

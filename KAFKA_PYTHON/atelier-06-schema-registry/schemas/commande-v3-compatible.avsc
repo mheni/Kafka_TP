@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "Commande",
+  "namespace": "fr.formation.boutique",
+  "doc": "Version 3 corrigée : la ville est facultative (null par défaut)",
+  "fields": [
+    {"name": "id",      "type": "int",    "doc": "Numéro de la commande"},
+    {"name": "client",  "type": "string", "doc": "Nom du client"},
+    {"name": "produit", "type": "string", "doc": "Produit acheté"},
+    {"name": "montant", "type": "double", "doc": "Montant"},
+    {"name": "devise",  "type": "string", "default": "EUR", "doc": "Devise du montant"},
+    {"name": "ville",   "type": ["null", "string"], "default": null, "doc": "Ville de livraison (facultative)"}
+  ]
+}

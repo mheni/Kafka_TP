@@ -1,0 +1,28 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# -----------------------------------------------------------------------------
+# Option Docker de l'atelier 9 : Prometheus et Grafana dans des conteneurs.
+# Le réseau de la machine est partagé (network_mode: host, Linux uniquement) :
+# les conteneurs joignent les exporteurs sur localhost:7071..7073 et 9308,
+# exactement comme l'installation native.
+#   cd docker && docker compose up -d
+# -----------------------------------------------------------------------------
+services:
+  prometheus:
+    image: prom/prometheus:v3.13.5
+    container_name: prometheus
+    network_mode: host
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.enable-lifecycle
+    volumes:
+      - ../config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../config/alertes.yml:/etc/prometheus/alertes.yml:ro
+
+  grafana:
+    image: grafana/grafana:13.2.4
+    container_name: grafana
+    network_mode: host
+    volumes:
+      - ../grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ../grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ../grafana/dashboards:/var/lib/grafana/dashboards/kafka:ro

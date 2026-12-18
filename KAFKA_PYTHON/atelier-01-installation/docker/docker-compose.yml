@@ -1,0 +1,69 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# -----------------------------------------------------------------------------
+# OPTION DOCKER — Cluster Kafka 4.x de 3 nœuds en mode KRaft
+# Équivalent du cluster installé "à la main" dans l'atelier 1, mêmes ports
+# côté machine hôte : 9092, 9192, 9292.
+#
+# Démarrer : docker compose up -d
+# Pause    : docker compose stop        (garde les données)
+# Arrêter  : docker compose down        (supprime les conteneurs ET les données)
+# -----------------------------------------------------------------------------
+x-kafka-commun: &kafka-commun
+  image: apache/kafka:4.4.0
+  restart: unless-stopped
+  environment: &env-commun
+    # Même identifiant de cluster pour les 3 nœuds (déjà formaté par l'image)
+    CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+    KAFKA_PROCESS_ROLES: "broker,controller"
+    KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka-1:9093,2@kafka-2:9093,3@kafka-3:9093"
+    KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+    KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT"
+    # PLAINTEXT = réseau Docker interne, EXTERNAL = accès depuis votre machine
+    KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT"
+    KAFKA_NUM_PARTITIONS: 3
+    KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+    KAFKA_MIN_INSYNC_REPLICAS: 2
+    KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+    KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+    KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+    KAFKA_SHARE_COORDINATOR_STATE_TOPIC_REPLICATION_FACTOR: 3
+    KAFKA_SHARE_COORDINATOR_STATE_TOPIC_MIN_ISR: 2
+    KAFKA_HEAP_OPTS: "-Xms512m -Xmx512m"
+
+services:
+  kafka-1:
+    <<: *kafka-commun
+    container_name: kafka-1
+    hostname: kafka-1
+    ports:
+      - "9092:9092"
+    environment:
+      <<: *env-commun
+      KAFKA_NODE_ID: 1
+      KAFKA_LISTENERS: "PLAINTEXT://:19092,CONTROLLER://:9093,EXTERNAL://:9092"
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka-1:19092,EXTERNAL://localhost:9092"
+
+  kafka-2:
+    <<: *kafka-commun
+    container_name: kafka-2
+    hostname: kafka-2
+    ports:
+      - "9192:9192"
+    environment:
+      <<: *env-commun
+      KAFKA_NODE_ID: 2
+      KAFKA_LISTENERS: "PLAINTEXT://:19092,CONTROLLER://:9093,EXTERNAL://:9192"
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka-2:19092,EXTERNAL://localhost:9192"
+
+  kafka-3:
+    <<: *kafka-commun
+    container_name: kafka-3
+    hostname: kafka-3
+    ports:
+      - "9292:9292"
+    environment:
+      <<: *env-commun
+      KAFKA_NODE_ID: 3
+      KAFKA_LISTENERS: "PLAINTEXT://:19092,CONTROLLER://:9093,EXTERNAL://:9292"
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka-3:19092,EXTERNAL://localhost:9292"
+

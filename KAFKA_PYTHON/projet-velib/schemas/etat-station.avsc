@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "EtatStation",
+  "namespace": "fr.formation.velib",
+  "doc": "État d'une station de vélos en libre-service, à un instant donné (API JCDecaux v1)",
+  "fields": [
+    {"name": "contract_name",         "type": "string", "doc": "Ville (contrat JCDecaux)"},
+    {"name": "number",                "type": "int",    "doc": "Numéro de la station, unique dans la ville"},
+    {"name": "name",                  "type": "string"},
+    {"name": "address",               "type": "string"},
+    {"name": "latitude",              "type": "double"},
+    {"name": "longitude",             "type": "double"},
+    {"name": "banking",               "type": "boolean", "doc": "Terminal de paiement"},
+    {"name": "bike_stands",           "type": "int",    "doc": "Nombre total d'emplacements"},
+    {"name": "available_bikes",       "type": "int"},
+    {"name": "available_bike_stands", "type": "int"},
+    {"name": "status",                "type": "string", "doc": "OPEN ou CLOSED"},
+    {"name": "last_update",           "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

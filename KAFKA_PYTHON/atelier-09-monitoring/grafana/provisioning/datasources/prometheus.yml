@@ -1,0 +1,12 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# Source de données Prometheus, créée automatiquement au démarrage de Grafana
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus-kafka
+    type: prometheus
+    access: proxy
+    url: http://localhost:9090
+    isDefault: true
+    jsonData:
+      timeInterval: 10s   # intervalle de collecte de Prometheus
