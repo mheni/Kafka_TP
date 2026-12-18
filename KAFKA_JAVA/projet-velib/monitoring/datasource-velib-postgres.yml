@@ -1,0 +1,15 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# Source de données PostgreSQL (base velib, compte en lecture seule) pour Grafana
+apiVersion: 1
+datasources:
+  - name: Velib PostgreSQL
+    uid: velib-postgres
+    type: grafana-postgresql-datasource
+    url: localhost:5432
+    user: velib_lecteur
+    jsonData:
+      database: velib
+      sslmode: disable
+      postgresVersion: 1600
+    secureJsonData:
+      password: lecteur_mdp

@@ -1,0 +1,30 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# -----------------------------------------------------------------------------
+# Règles d'alerte du projet Vélib (ajoutées à Prometheus par 05_activer_supervision.sh)
+# -----------------------------------------------------------------------------
+groups:
+  - name: velib
+    rules:
+      # Le collecteur ne publie plus rien : arrêté, clé d'API invalide, API indisponible...
+      - alert: CollecteurVelibSilencieux
+        expr: sum(rate(kafka_server_brokertopicmetrics_messagesinpersec_total{topic="velib-stations"}[5m])) == 0
+        for: 5m
+        labels: {severite: critique}
+        annotations:
+          resume: "Aucun état de station reçu depuis 5 minutes dans velib-stations"
+
+      # Le moniteur ou les indicateurs prennent du retard
+      - alert: RetardTraitementVelib
+        expr: sum by (consumergroup) (kafka_consumergroup_lag{consumergroup=~"velib-.*"}) > 500
+        for: 2m
+        labels: {severite: avertissement}
+        annotations:
+          resume: "Le groupe {{ $labels.consumergroup }} a {{ $value }} messages de retard"
+
+      # Des messages invalides arrivent dans le dead letter topic
+      - alert: ErreursVelib
+        expr: sum(increase(kafka_server_brokertopicmetrics_messagesinpersec_total{topic="velib-erreurs"}[10m])) > 0
+        for: 1m
+        labels: {severite: avertissement}
+        annotations:
+          resume: "{{ $value }} message(s) invalide(s) dans velib-erreurs en 10 minutes"

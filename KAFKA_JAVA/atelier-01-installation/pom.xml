@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>fr.formation.kafka</groupId>
+    <artifactId>kafka-ateliers-java</artifactId>
+    <version>1.0.0</version>
+  </parent>
+
+  <artifactId>atelier-01-installation</artifactId>
+  <name>Atelier 1 - Installation et premiere connexion</name>
+  <properties>
+    <!-- Classe lancée par « mvn exec:java » ; à changer avec -Dexec.mainClass=... -->
+    <exec.mainClass>fr.formation.kafka.atelier01.VerifierCluster</exec.mainClass>
+  </properties>
+
+  <dependencies>
+    <!-- Bibliothèque cliente officielle de Kafka : producer, consumer, admin -->
+    <dependency>
+      <groupId>org.apache.kafka</groupId>
+      <artifactId>kafka-clients</artifactId>
+    </dependency>
+    <!-- Affichage des journaux de la bibliothèque dans la console -->
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

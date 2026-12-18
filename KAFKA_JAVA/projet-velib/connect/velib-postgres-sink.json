@@ -1,0 +1,27 @@
+{
+  "name": "velib-postgres",
+  "config": {
+    "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+    "tasks.max": "1",
+    "topics": "velib-stations-avro",
+
+    "connection.url": "jdbc:postgresql://localhost:5432/velib",
+    "connection.username": "velib_app",
+    "connection.password": "velib_mdp",
+
+    "insert.mode": "upsert",
+    "primary.key.mode": "record_value",
+    "primary.key.fields": "contract_name,number",
+    "schema.evolution": "basic",
+    "collection.name.format": "velib_etat",
+
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://localhost:8081",
+
+    "errors.tolerance": "all",
+    "errors.deadletterqueue.topic.name": "velib-erreurs",
+    "errors.deadletterqueue.topic.replication.factor": "3",
+    "errors.deadletterqueue.context.headers.enable": "true"
+  }
+}

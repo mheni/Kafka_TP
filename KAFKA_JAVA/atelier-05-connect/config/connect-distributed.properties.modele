@@ -1,0 +1,33 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# =============================================================================
+# Configuration du worker Kafka Connect en mode distribué (atelier 5)
+# Fichier MODÈLE : le script 04_demarrer_connect.sh génère
+# connect-distributed.properties en remplaçant __PLUGINS_DIR__.
+# =============================================================================
+
+# Le cluster Kafka
+bootstrap.servers=localhost:9092,localhost:9192,localhost:9292
+
+# Les workers qui portent le même group.id forment un même cluster Connect
+group.id=connect-atelier5
+
+# Format des clés et des valeurs écrites dans Kafka : JSON, sans le schéma
+# embarqué dans chaque message (plus lisible ; l'atelier 6 passera à Avro)
+key.converter=org.apache.kafka.connect.json.JsonConverter
+value.converter=org.apache.kafka.connect.json.JsonConverter
+key.converter.schemas.enable=false
+value.converter.schemas.enable=false
+
+# Les 3 topics internes où les workers rangent leur état (créés automatiquement)
+config.storage.topic=connect-configs
+offset.storage.topic=connect-offsets
+status.storage.topic=connect-status
+config.storage.replication.factor=3
+offset.storage.replication.factor=3
+status.storage.replication.factor=3
+
+# L'API REST d'administration
+listeners=http://localhost:8083
+
+# Le dossier où le worker cherche les plugins (connecteurs, convertisseurs, SMT)
+plugin.path=__PLUGINS_DIR__

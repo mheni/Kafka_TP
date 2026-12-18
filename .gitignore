@@ -1,0 +1,13 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# Java / Maven
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+# Python
+.venv/
+__pycache__/
+*.pyc
+# Fichier généré par 04_demarrer_connect.sh
+**/atelier-05-connect/config/connect-distributed.properties

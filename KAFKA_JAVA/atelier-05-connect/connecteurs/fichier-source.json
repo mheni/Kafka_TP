@@ -1,0 +1,9 @@
+{
+  "name": "fichier-source",
+  "config": {
+    "connector.class": "org.apache.kafka.connect.file.FileStreamSourceConnector",
+    "tasks.max": "1",
+    "file": "/tmp/atelier5/entree.txt",
+    "topic": "fichier-lignes"
+  }
+}

@@ -1,0 +1,64 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# -----------------------------------------------------------------------------
+# Règles de l'exporteur JMX pour les nœuds Kafka (atelier 9).
+#
+# L'exporteur lit les métriques JMX ("MBeans") de la JVM du nœud et les publie
+# au format Prometheus sur http://localhost:<port>/metrics.
+# Une règle associe un motif (expression régulière) sur le nom du MBean à un nom
+# de métrique Prometheus. Un MBean qui ne correspond à aucune règle est ignoré.
+#
+# Format des noms de MBean vus par les motifs :
+#   domaine<clé1=valeur1, clé2=valeur2><>attribut
+#   ex. : kafka.server<type=BrokerTopicMetrics, name=MessagesInPerSec, topic=commandes><>Count
+# -----------------------------------------------------------------------------
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+
+rules:
+  # --- Débits, par topic : messages et octets reçus / envoyés (compteurs) ---
+  - pattern: 'kafka.server<type=BrokerTopicMetrics, name=(MessagesInPerSec|BytesInPerSec|BytesOutPerSec), topic=(.+)><>Count'
+    name: kafka_server_brokertopicmetrics_$1_total
+    type: COUNTER
+    labels:
+      topic: "$2"
+
+  # --- Les mêmes débits, tous topics confondus ---
+  - pattern: 'kafka.server<type=BrokerTopicMetrics, name=(MessagesInPerSec|BytesInPerSec|BytesOutPerSec)><>Count'
+    name: kafka_server_brokertopicmetrics_$1_total
+    type: COUNTER
+
+  # --- Santé de la réplication sur ce nœud ---
+  #   UnderReplicatedPartitions : partitions dont un réplica n'est pas à jour (doit valoir 0)
+  #   UnderMinIsrPartitionCount : partitions sous min.insync.replicas (écritures acks=all refusées)
+  #   PartitionCount, LeaderCount : partitions hébergées, et dont ce nœud est leader
+  - pattern: 'kafka.server<type=ReplicaManager, name=(UnderReplicatedPartitions|UnderMinIsrPartitionCount|PartitionCount|LeaderCount|OfflineReplicaCount)><>Value'
+    name: kafka_server_replicamanager_$1
+    type: GAUGE
+
+  # --- Contrôleur KRaft ---
+  #   ActiveControllerCount : 1 sur le contrôleur actif, 0 ailleurs (la somme doit valoir 1)
+  #   OfflinePartitionsCount : partitions sans leader, donc inutilisables (doit valoir 0)
+  - pattern: 'kafka.controller<type=KafkaController, name=(ActiveControllerCount|OfflinePartitionsCount|GlobalPartitionCount|GlobalTopicCount)><>Value'
+    name: kafka_controller_kafkacontroller_$1
+    type: GAUGE
+
+  # --- Temps de traitement des requêtes, en ms (percentiles calculés par Kafka) ---
+  - pattern: 'kafka.network<type=RequestMetrics, name=TotalTimeMs, request=(Produce|FetchConsumer|FetchFollower)><>(50thPercentile|99thPercentile)'
+    name: kafka_network_requestmetrics_totaltimems
+    type: GAUGE
+    labels:
+      request: "$1"
+      percentile: "$2"
+
+  # --- Occupation des threads qui traitent les requêtes (1 = libres, 0 = saturés) ---
+  - pattern: 'kafka.server<type=KafkaRequestHandlerPool, name=RequestHandlerAvgIdlePercent><>OneMinuteRate'
+    name: kafka_server_kafkarequesthandlerpool_requesthandleravgidlepercent
+    type: GAUGE
+
+  # --- Taille des données de chaque partition sur le disque, en octets ---
+  - pattern: 'kafka.log<type=Log, name=Size, topic=(.+), partition=(.+)><>Value'
+    name: kafka_log_log_size
+    type: GAUGE
+    labels:
+      topic: "$1"
+      partition: "$2"

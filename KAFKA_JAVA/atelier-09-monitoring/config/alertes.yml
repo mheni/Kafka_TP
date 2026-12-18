@@ -1,0 +1,43 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# -----------------------------------------------------------------------------
+# Règles d'alerte Prometheus (atelier 9)
+# Une alerte passe par 3 états : inactive -> pending (condition vraie, depuis
+# moins que "for") -> firing (condition vraie depuis plus que "for").
+# -----------------------------------------------------------------------------
+groups:
+  - name: kafka
+    rules:
+      - alert: NoeudKafkaInjoignable
+        expr: up{job="kafka"} == 0
+        for: 30s
+        labels: {severite: critique}
+        annotations:
+          resume: "Le nœud {{ $labels.noeud }} ne répond plus"
+
+      - alert: PartitionsSousRepliquees
+        expr: sum(kafka_server_replicamanager_underreplicatedpartitions) > 0
+        for: 1m
+        labels: {severite: avertissement}
+        annotations:
+          resume: "{{ $value }} partition(s) sous-répliquée(s)"
+
+      - alert: PartitionsHorsLigne
+        expr: max(kafka_controller_kafkacontroller_offlinepartitionscount) > 0
+        for: 30s
+        labels: {severite: critique}
+        annotations:
+          resume: "{{ $value }} partition(s) sans leader"
+
+      - alert: PasUnSeulControleurActif
+        expr: sum(kafka_controller_kafkacontroller_activecontrollercount) != 1
+        for: 1m
+        labels: {severite: critique}
+        annotations:
+          resume: "{{ $value }} contrôleur(s) actif(s) au lieu de 1"
+
+      - alert: RetardConsumerEleve
+        expr: sum by (consumergroup, topic) (kafka_consumergroup_lag) > 1000
+        for: 1m
+        labels: {severite: avertissement}
+        annotations:
+          resume: "Le groupe {{ $labels.consumergroup }} a {{ $value }} messages de retard sur {{ $labels.topic }}"

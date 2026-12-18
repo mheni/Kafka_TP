@@ -1,0 +1,60 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# -----------------------------------------------------------------------------
+# Nœud __N__ du cluster SÉCURISÉ (atelier 10) — généré par 02_preparer_cluster_securise.sh
+# -----------------------------------------------------------------------------
+
+# --- Rôles et quorum KRaft (comme à l'atelier 1, sur d'autres ports) ---
+process.roles=broker,controller
+node.id=__N__
+controller.quorum.voters=1@localhost:9095,2@localhost:9195,3@localhost:9295
+log.dirs=__DATA__/node-__N__
+
+# --- Écouteurs : plus aucun écouteur PLAINTEXT ---
+#   CLIENTS     : clients et réplication entre nœuds, chiffré (TLS) et authentifié (SCRAM)
+#   CONTROLLER  : échanges du quorum KRaft, chiffré (TLS) et authentifié (PLAIN)
+listeners=CLIENTS://localhost:__PORT_CLIENT__,CONTROLLER://localhost:__PORT_CONTROLEUR__
+advertised.listeners=CLIENTS://localhost:__PORT_CLIENT__
+listener.security.protocol.map=CLIENTS:SASL_SSL,CONTROLLER:SASL_SSL
+inter.broker.listener.name=CLIENTS
+controller.listener.names=CONTROLLER
+
+# --- TLS : identité du nœud (magasin de clés) et CA de confiance ---
+ssl.keystore.type=PKCS12
+ssl.keystore.location=__CERTS__/noeud.keystore.p12
+ssl.keystore.password=__MDP_MAGASINS__
+ssl.truststore.type=PKCS12
+ssl.truststore.location=__CERTS__/truststore.p12
+ssl.truststore.password=__MDP_MAGASINS__
+# Les clients vérifient que le nom du serveur figure dans son certificat (défaut : https)
+ssl.endpoint.identification.algorithm=https
+
+# --- SASL/SCRAM sur l'écouteur CLIENTS ---
+listener.name.clients.sasl.enabled.mechanisms=SCRAM-SHA-512
+# Identifiants utilisés par CE nœud pour se connecter aux autres nœuds (réplication)
+listener.name.clients.scram-sha-512.sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required \
+  username="admin" password="__ADMIN_MDP__";
+sasl.mechanism.inter.broker.protocol=SCRAM-SHA-512
+
+# --- SASL/PLAIN sur l'écouteur CONTROLLER ---
+# SCRAM n'est pas possible ici : les identifiants SCRAM sont stockés dans les
+# métadonnées du cluster, que gèrent justement les contrôleurs.
+listener.name.controller.sasl.enabled.mechanisms=PLAIN
+listener.name.controller.plain.sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required \
+  username="controleur" password="__CONTROLEUR_MDP__" \
+  user_controleur="__CONTROLEUR_MDP__";
+sasl.mechanism.controller.protocol=PLAIN
+
+# --- Autorisations (ACL) ---
+authorizer.class.name=org.apache.kafka.metadata.authorizer.StandardAuthorizer
+# Les super-utilisateurs ont tous les droits, sans ACL
+super.users=User:admin;User:controleur
+# Sans ACL sur une ressource : accès REFUSÉ (valeur par défaut, écrite pour être explicite)
+allow.everyone.if.no.acl.found=false
+
+# --- Réplication (comme à l'atelier 1) ---
+num.partitions=3
+default.replication.factor=3
+min.insync.replicas=2
+offsets.topic.replication.factor=3
+transaction.state.log.replication.factor=3
+transaction.state.log.min.isr=2

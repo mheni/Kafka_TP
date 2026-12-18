@@ -1,0 +1,11 @@
+{
+  "name": "archive-commandes",
+  "config": {
+    "connector.class": "org.apache.kafka.connect.file.FileStreamSinkConnector",
+    "tasks.max": "1",
+    "topics": "boutique.public.commandes",
+    "file": "/tmp/atelier5/archive-commandes.jsonl",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.storage.StringConverter"
+  }
+}

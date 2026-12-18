@@ -1,0 +1,16 @@
+{
+  "name": "archive-avec-dlq",
+  "config": {
+    "connector.class": "org.apache.kafka.connect.file.FileStreamSinkConnector",
+    "tasks.max": "1",
+    "topics": "commandes-json",
+    "file": "/tmp/atelier5/commandes-json.txt",
+
+    "errors.tolerance": "all",
+    "errors.deadletterqueue.topic.name": "dlq-commandes-json",
+    "errors.deadletterqueue.topic.replication.factor": "3",
+    "errors.deadletterqueue.context.headers.enable": "true",
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "true"
+  }
+}

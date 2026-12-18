@@ -1,0 +1,10 @@
+# Auteur : Dr. Ing. Maher HENI — © 2026, tous droits réservés. Utilisation soumise à l'autorisation écrite de l'auteur.
+# Charge automatiquement les tableaux de bord JSON du dossier indiqué
+apiVersion: 1
+providers:
+  - name: kafka-formation
+    folder: Kafka - Formation
+    type: file
+    allowUiUpdates: true          # modifiables dans l'interface (non sauvegardés dans le fichier)
+    options:
+      path: /var/lib/grafana/dashboards/kafka

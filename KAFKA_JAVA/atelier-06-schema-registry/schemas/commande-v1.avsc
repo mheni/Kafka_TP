@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "Commande",
+  "namespace": "fr.formation.boutique",
+  "doc": "Une commande de la boutique (version 1)",
+  "fields": [
+    {"name": "id",      "type": "int",    "doc": "Numéro de la commande"},
+    {"name": "client",  "type": "string", "doc": "Nom du client"},
+    {"name": "produit", "type": "string", "doc": "Produit acheté"},
+    {"name": "montant", "type": "double", "doc": "Montant en euros"}
+  ]
+}

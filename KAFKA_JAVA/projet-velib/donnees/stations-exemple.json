@@ -1,0 +1,597 @@
+[
+ {
+  "number": 1001,
+  "contract_name": "lyon",
+  "name": "1001 - PLACE BELLECOUR",
+  "address": "Place Bellecour",
+  "position": {
+   "lat": 45.735501,
+   "lng": 4.822202
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 25,
+  "available_bike_stands": 22,
+  "available_bikes": 3,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1002,
+  "contract_name": "lyon",
+  "name": "1002 - GARE PART-DIEU",
+  "address": "Gare Part-Dieu",
+  "position": {
+   "lat": 45.774602,
+   "lng": 4.859231
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 25,
+  "available_bike_stands": 22,
+  "available_bikes": 3,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1003,
+  "contract_name": "lyon",
+  "name": "1003 - HOTEL DE VILLE",
+  "address": "Hotel De Ville",
+  "position": {
+   "lat": 45.735788,
+   "lng": 4.818818
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 16,
+  "available_bike_stands": 15,
+  "available_bikes": 1,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1004,
+  "contract_name": "lyon",
+  "name": "1004 - PLACE DES TERREAUX",
+  "address": "Place Des Terreaux",
+  "position": {
+   "lat": 45.74593,
+   "lng": 4.844693
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 10,
+  "available_bike_stands": 10,
+  "available_bikes": 0,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1005,
+  "contract_name": "lyon",
+  "name": "1005 - QUAI VICTOR AUGAGNEUR",
+  "address": "Quai Victor Augagneur",
+  "position": {
+   "lat": 45.769356,
+   "lng": 4.854266
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 12,
+  "available_bike_stands": 5,
+  "available_bikes": 7,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1006,
+  "contract_name": "lyon",
+  "name": "1006 - PLACE CARNOT",
+  "address": "Place Carnot",
+  "position": {
+   "lat": 45.775888,
+   "lng": 4.826115
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 30,
+  "available_bike_stands": 25,
+  "available_bikes": 5,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1007,
+  "contract_name": "lyon",
+  "name": "1007 - CROIX-ROUSSE",
+  "address": "Croix-Rousse",
+  "position": {
+   "lat": 45.740133,
+   "lng": 4.828496
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 30,
+  "available_bike_stands": 20,
+  "available_bikes": 10,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1008,
+  "contract_name": "lyon",
+  "name": "1008 - PARC DE LA TETE D'OR",
+  "address": "Parc De La Tete D'Or",
+  "position": {
+   "lat": 45.782428,
+   "lng": 4.849484
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 15,
+  "available_bike_stands": 7,
+  "available_bikes": 8,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1009,
+  "contract_name": "lyon",
+  "name": "1009 - PLACE JEAN MACE",
+  "address": "Place Jean Mace",
+  "position": {
+   "lat": 45.767122,
+   "lng": 4.855464
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 16,
+  "available_bike_stands": 14,
+  "available_bikes": 2,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1010,
+  "contract_name": "lyon",
+  "name": "1010 - VIEUX LYON",
+  "address": "Vieux Lyon",
+  "position": {
+   "lat": 45.768641,
+   "lng": 4.847974
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 30,
+  "available_bike_stands": 19,
+  "available_bikes": 11,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1011,
+  "contract_name": "lyon",
+  "name": "1011 - CONFLUENCE",
+  "address": "Confluence",
+  "position": {
+   "lat": 45.751363,
+   "lng": 4.810488
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 12,
+  "available_bike_stands": 0,
+  "available_bikes": 12,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1012,
+  "contract_name": "lyon",
+  "name": "1012 - GERLAND",
+  "address": "Gerland",
+  "position": {
+   "lat": 45.750678,
+   "lng": 4.843841
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 10,
+  "available_bike_stands": 4,
+  "available_bikes": 6,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1013,
+  "contract_name": "lyon",
+  "name": "1013 - PLACE SATHONAY",
+  "address": "Place Sathonay",
+  "position": {
+   "lat": 45.74657,
+   "lng": 4.821719
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 15,
+  "available_bike_stands": 4,
+  "available_bikes": 11,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1014,
+  "contract_name": "lyon",
+  "name": "1014 - CORDELIERS",
+  "address": "Cordeliers",
+  "position": {
+   "lat": 45.770548,
+   "lng": 4.815968
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 25,
+  "available_bike_stands": 23,
+  "available_bikes": 2,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1015,
+  "contract_name": "lyon",
+  "name": "1015 - BROTTEAUX",
+  "address": "Brotteaux",
+  "position": {
+   "lat": 45.756767,
+   "lng": 4.865071
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 12,
+  "available_bike_stands": 5,
+  "available_bikes": 7,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1016,
+  "contract_name": "lyon",
+  "name": "1016 - SAXE-GAMBETTA",
+  "address": "Saxe-Gambetta",
+  "position": {
+   "lat": 45.775077,
+   "lng": 4.856271
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 20,
+  "available_bike_stands": 13,
+  "available_bikes": 7,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1017,
+  "contract_name": "lyon",
+  "name": "1017 - GUILLOTIERE",
+  "address": "Guillotiere",
+  "position": {
+   "lat": 45.782303,
+   "lng": 4.82977
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 12,
+  "available_bike_stands": 12,
+  "available_bikes": 0,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1018,
+  "contract_name": "lyon",
+  "name": "1018 - MONPLAISIR",
+  "address": "Monplaisir",
+  "position": {
+   "lat": 45.746758,
+   "lng": 4.835654
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 20,
+  "available_bike_stands": 10,
+  "available_bikes": 10,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1019,
+  "contract_name": "lyon",
+  "name": "1019 - VAISE",
+  "address": "Vaise",
+  "position": {
+   "lat": 45.742572,
+   "lng": 4.814078
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 25,
+  "available_bike_stands": 11,
+  "available_bikes": 14,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 1020,
+  "contract_name": "lyon",
+  "name": "1020 - PLACE DU PONT",
+  "address": "Place Du Pont",
+  "position": {
+   "lat": 45.778821,
+   "lng": 4.831406
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 20,
+  "available_bike_stands": 12,
+  "available_bikes": 8,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2001,
+  "contract_name": "toulouse",
+  "name": "2001 - CAPITOLE",
+  "address": "Capitole",
+  "position": {
+   "lat": 43.63454,
+   "lng": 1.4225
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 15,
+  "available_bike_stands": 8,
+  "available_bikes": 7,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2002,
+  "contract_name": "toulouse",
+  "name": "2002 - JEAN JAURES",
+  "address": "Jean Jaures",
+  "position": {
+   "lat": 43.626366,
+   "lng": 1.42337
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 30,
+  "available_bike_stands": 29,
+  "available_bikes": 1,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2003,
+  "contract_name": "toulouse",
+  "name": "2003 - GARE MATABIAU",
+  "address": "Gare Matabiau",
+  "position": {
+   "lat": 43.610485,
+   "lng": 1.437286
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 25,
+  "available_bike_stands": 12,
+  "available_bikes": 13,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2004,
+  "contract_name": "toulouse",
+  "name": "2004 - PLACE WILSON",
+  "address": "Place Wilson",
+  "position": {
+   "lat": 43.589785,
+   "lng": 1.447394
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 16,
+  "available_bike_stands": 16,
+  "available_bikes": 0,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2005,
+  "contract_name": "toulouse",
+  "name": "2005 - SAINT-CYPRIEN",
+  "address": "Saint-Cyprien",
+  "position": {
+   "lat": 43.581573,
+   "lng": 1.467287
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 25,
+  "available_bike_stands": 2,
+  "available_bikes": 23,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2006,
+  "contract_name": "toulouse",
+  "name": "2006 - CARMES",
+  "address": "Carmes",
+  "position": {
+   "lat": 43.595111,
+   "lng": 1.43181
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 30,
+  "available_bike_stands": 10,
+  "available_bikes": 20,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2007,
+  "contract_name": "toulouse",
+  "name": "2007 - ESQUIROL",
+  "address": "Esquirol",
+  "position": {
+   "lat": 43.633013,
+   "lng": 1.459918
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 10,
+  "available_bike_stands": 6,
+  "available_bikes": 4,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2008,
+  "contract_name": "toulouse",
+  "name": "2008 - COMPANS-CAFFARELLI",
+  "address": "Compans-Caffarelli",
+  "position": {
+   "lat": 43.592607,
+   "lng": 1.452537
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 10,
+  "available_bike_stands": 0,
+  "available_bikes": 10,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2009,
+  "contract_name": "toulouse",
+  "name": "2009 - PALAIS DE JUSTICE",
+  "address": "Palais De Justice",
+  "position": {
+   "lat": 43.620451,
+   "lng": 1.446563
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 12,
+  "available_bike_stands": 7,
+  "available_bikes": 5,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2010,
+  "contract_name": "toulouse",
+  "name": "2010 - SAINT-MICHEL",
+  "address": "Saint-Michel",
+  "position": {
+   "lat": 43.610637,
+   "lng": 1.443516
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 20,
+  "available_bike_stands": 20,
+  "available_bikes": 0,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2011,
+  "contract_name": "toulouse",
+  "name": "2011 - ARNAUD BERNARD",
+  "address": "Arnaud Bernard",
+  "position": {
+   "lat": 43.589067,
+   "lng": 1.428652
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 15,
+  "available_bike_stands": 6,
+  "available_bikes": 9,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2012,
+  "contract_name": "toulouse",
+  "name": "2012 - PONT NEUF",
+  "address": "Pont Neuf",
+  "position": {
+   "lat": 43.618614,
+   "lng": 1.463161
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 10,
+  "available_bike_stands": 9,
+  "available_bikes": 1,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2013,
+  "contract_name": "toulouse",
+  "name": "2013 - FRANCOIS VERDIER",
+  "address": "Francois Verdier",
+  "position": {
+   "lat": 43.582403,
+   "lng": 1.442717
+  },
+  "banking": true,
+  "bonus": false,
+  "bike_stands": 20,
+  "available_bike_stands": 16,
+  "available_bikes": 4,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2014,
+  "contract_name": "toulouse",
+  "name": "2014 - JARDIN DES PLANTES",
+  "address": "Jardin Des Plantes",
+  "position": {
+   "lat": 43.632562,
+   "lng": 1.469935
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 15,
+  "available_bike_stands": 2,
+  "available_bikes": 13,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ },
+ {
+  "number": 2015,
+  "contract_name": "toulouse",
+  "name": "2015 - SAINT-AGNE",
+  "address": "Saint-Agne",
+  "position": {
+   "lat": 43.617477,
+   "lng": 1.43814
+  },
+  "banking": false,
+  "bonus": false,
+  "bike_stands": 25,
+  "available_bike_stands": 19,
+  "available_bikes": 6,
+  "status": "OPEN",
+  "last_update": 1797580800000
+ }
+]
