@@ -528,7 +528,19 @@ kafka-console-consumer.sh --bootstrap-server $BS --topic etat-stations --from-be
 
 Si tous les messages sont encore là, la compaction n'est pas encore passée : attendez une minute et relisez. Elle se déclenche en tâche de fond et n'est jamais instantanée.
 
-**Supprimer une clé** : on envoie un message avec cette clé et une valeur vide, appelé *tombstone* (« pierre tombale »). Le producer console ne sait pas envoyer une valeur vide ; la partie B le fait dans le code.
+**Supprimer une clé** : on envoie un message avec cette clé et une valeur **nulle**, appelé *tombstone* (« pierre tombale »). Le producer console le permet avec l'option `null.marker` (depuis Kafka 3.2) : le texte choisi comme marqueur est envoyé comme une valeur nulle.
+
+```bash
+kafka-console-producer.sh --bootstrap-server $BS --topic etat-stations \
+  --reader-property parse.key=true --reader-property key.separator=: \
+  --reader-property null.marker=NULL
+```
+
+Tapez `station-2:NULL`, puis quittez avec `Ctrl+C`. Relisez le topic (commande ci-dessus) : la dernière ligne est `station-2	null`.
+
+**Ce que vous devez observer** après la compaction suivante (attendez plus d'une minute, envoyez un autre message pour fermer le segment, puis patientez 30 secondes) : toutes les anciennes valeurs de `station-2` ont disparu, et il ne reste que le tombstone. Celui-ci est conservé pendant `delete.retention.ms` (ici 60 secondes), le temps que les consumers voient la suppression, puis il est effacé à son tour lors d'une compaction ultérieure.
+
+> Le marqueur doit valoir **exactement** `NULL` : `NULL et autre chose` est envoyé comme un texte ordinaire. Choisissez un marqueur qui ne peut pas apparaître dans vos données. La partie B montre la même chose dans le code (`producteur_cles.py` envoie un tombstone pour `station-2`).
 
 > **À retenir** : `delete` convient aux événements (commandes passées, journaux) ; `compact` convient à un état ou à une table de référence (dernière position d'un camion, état d'une station, profil d'un client).
 
