@@ -455,7 +455,7 @@ psql "$PSQL_APP" -c "INSERT INTO commandes (client, produit, montant) VALUES
 **Modifiez une commande** :
 
 ```bash
-psql "$PSQL_APP" -c "UPDATE commandes SET statut = 'PAYEE' WHERE client = 'dora';"
+psql "$PSQL_APP" -c "UPDATE commandes SET statut = 'PAYEE' WHERE client = 'alice';"
 ```
 
 **Ce que vous devez voir** : un événement `"op":"u"`, avec l'ancienne ligne (`"statut":"NOUVELLE"`) dans `before` et la nouvelle (`"statut":"PAYEE"`) dans `after`. C'est `REPLICA IDENTITY FULL` qui permet d'avoir `before` complet.
